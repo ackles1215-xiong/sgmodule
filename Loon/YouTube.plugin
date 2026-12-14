@@ -1,0 +1,13 @@
+#!name=YouTube 去广告 · Ackles 测试版
+#!desc=过滤 YouTube 首页、搜索及播放广告。保留 DualSubs，需启用 MitM 和 HTTP/2。2026-12-14
+#!author=Maasea, Giwayla, Ackles
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP)),REJECT
+
+[Script]
+http-response ^https:\/\/youtubei(?:-att)?\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|get_watch)(\?.*)?$ script-path=https://raw.githubusercontent.com/ackles1215-xiong/sgmodule/ed1af8a47c17ff077041f9e0275d3fcee0d7082c/Loon/youtube.response.js, requires-body=true, binary-body-mode=true, timeout=10, tag=YouTube Ads Test
+
+[Mitm]
+hostname = youtubei.googleapis.com,youtubei-att.googleapis.com
